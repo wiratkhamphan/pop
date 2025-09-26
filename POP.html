@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Popup</title>
+  <style>
+     body {
+    margin: 0;
+    height: 100vh; /* ให้เต็มจอ */
+    display: flex;
+    align-items: center;   /* จัดกลางแนวตั้ง */
+    justify-content: center; /* จัดกลางแนวนอน */
+    font-family: Arial, sans-serif;
+  }
+
+  .center-box {
+    text-align: center;
+  }
+
+  .center-box input {
+    padding: 8px;
+    margin: 5px;
+  }
+
+  .center-box button {
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+
+  .center-box button:hover {
+    background: #0056b3;
+  }
+
+    .popup {
+      position: fixed;
+      inset: 0; /* ครอบเต็มจอ */
+      display: none; /* เริ่มซ่อน */
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      border-radius: 8px;
+      text-align: center;
+      min-width: 250px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .popup-content h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    .popup-content button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 999;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="center-box">
+  <!-- <h2>ระบบแจ้งเตือนแบบเด้งไม่หยุด</h2> -->
+  <input type="text" id="input1" placeholder="ข้อความ">
+  <button onclick="startInfinitePopups()">เล่น</button>
+  <!-- <button onclick="stopInfinitePopups()">หยุด</button> -->
+</div>
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3 id="popupText">แจ้งเตือน</h3>
+      <button onclick="closePopup()">ปิดชั่วคราว</button>
+    </div>
+  </div>
+
+  <script>
+    let intervalId = null;
+    let counter = 1;
+
+    function startInfinitePopups() {
+      const text = document.getElementById("input1").value.trim();
+      if (!text) {
+        alert("กรุณาใส่ข้อความก่อน!");
+        return;
+      }
+
+      if (intervalId) {
+        alert("ระบบแจ้งเตือนกำลังทำงานอยู่แล้ว!");
+        return;
+      }
+
+      intervalId = setInterval(() => {
+        document.getElementById("popupText").innerText =  text;
+        document.getElementById("popup").style.display = "flex";
+        document.getElementById("overlay").style.display = "block";
+      }, 500); // เด้งทุก 0.5 วินาที
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    function stopInfinitePopups() {
+      clearInterval(intervalId);
+      intervalId = null;
+      counter = 1;
+      closePopup();
+    }
+  </script>
+</body>
+</html>
